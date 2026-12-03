@@ -303,8 +303,8 @@ def _prepare_provider(settings: Settings, row: Any) -> tuple[list[str], dict[str
     if binding is not None:
         if row["provider_tool"] != "codex-pro":
             raise RuntimeError("review provider mismatch")
-        argv[1:1] = ["-c", 'model="gpt-6-astra"', "-c", 'model_reasoning_effort="low"',
-                     "-c", 'plan_mode_reasoning_effort="low"']
+        argv[1:1] = ["-c", 'model="gpt-6-astra"', "-c", 'model_reasoning_effort="medium"',
+                     "-c", 'plan_mode_reasoning_effort="medium"']
     return argv, _clean_provider_environment(job_home, codex_home), final_output
 
 
