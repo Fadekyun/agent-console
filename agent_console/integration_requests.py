@@ -584,7 +584,7 @@ class IntegrationService:
             response["review"] = binding
             response["session_id"] = row["session_id"]
             response["model"] = "gpt-6-astra"
-            response["reasoning_effort"] = "low"
+            response["reasoning_effort"] = "medium"
             if row["state"] in {"completed", "needs_input"}:
                 from .artifact_review import verify_frozen
                 verify_frozen(Path(row["artifact_dir"]) / "context", binding)

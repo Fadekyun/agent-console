@@ -52,7 +52,7 @@ class ArtifactReviewTests(unittest.TestCase):
         (bundle/'rollout.py').write_text('changed')
         self.assertNotEqual((frozen/'rollout.py').read_bytes(), (bundle/'rollout.py').read_bytes())
         argv, _, _ = _prepare_provider(self.settings, row)
-        self.assertIn('model="gpt-6-astra"', argv); self.assertIn('model_reasoning_effort="low"', argv)
+        self.assertIn('model="gpt-6-astra"', argv); self.assertIn('model_reasoning_effort="medium"', argv)
         self.assertIn('read-only', argv); self.assertIn('approval_policy="never"', argv)
         with patch.object(self.manager.tmux,'create') as create, patch.object(self.manager.tmux,'exists',return_value=True):
             response, _ = self.service.submit(json.dumps(request).encode())
